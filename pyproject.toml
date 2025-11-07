@@ -1,0 +1,23 @@
+[project]
+name = "mixar"
+version = "0.1.0"
+description = "Mesh Normalization, Quantization, and Error Analysis assignment"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+  { name = "Your Name", email = "you@example.com" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "trimesh>=3.18",
+  "matplotlib>=3.6",
+  "pytest>=7.0",
+]
+
+[project.urls]
+"Repository" = "https://example.com/your-repo"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
