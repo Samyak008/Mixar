@@ -95,3 +95,59 @@ def save_mesh(vertices: np.ndarray, faces: np.ndarray, outpath: str) -> None:
 
     m = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
     m.export(outpath)
+
+
+def visualize_mesh(vertices: np.ndarray, faces: np.ndarray = None):
+    """Optional: Visualize mesh using matplotlib or open3d."""
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d import Axes3D
+    
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(111, projection='3d')
+    ax.scatter(vertices[:, 0], vertices[:, 1], vertices[:, 2], 
+               c=vertices[:, 2], cmap='viridis', s=1)
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Z')
+    ax.set_title('Original Mesh Vertices')
+    plt.show()
+
+
+def render_mesh_to_file(vertices: np.ndarray, faces: np.ndarray = None, 
+                        outpath: str = "mesh_render.png", title: str = "Mesh Visualization"):
+    """Render mesh and save to file (PNG/JPG)."""
+    import matplotlib.pyplot as plt
+    from mpl_toolkits.mplot3d import Axes3D
+    
+    fig = plt.figure(figsize=(10, 8), dpi=150)
+    ax = fig.add_subplot(111, projection='3d')
+    
+    # Color by Z-coordinate for better depth perception
+    ax.scatter(vertices[:, 0], vertices[:, 1], vertices[:, 2], 
+               c=vertices[:, 2], cmap='viridis', s=1, alpha=0.6)
+    
+    ax.set_xlabel('X')
+    ax.set_ylabel('Y')
+    ax.set_zlabel('Z')
+    ax.set_title(title)
+    
+    # Equal aspect ratio for all axes
+    max_range = np.array([
+        vertices[:, 0].max() - vertices[:, 0].min(),
+        vertices[:, 1].max() - vertices[:, 1].min(),
+        vertices[:, 2].max() - vertices[:, 2].min()
+    ]).max() / 2.0
+    
+    mid_x = (vertices[:, 0].max() + vertices[:, 0].min()) * 0.5
+    mid_y = (vertices[:, 1].max() + vertices[:, 1].min()) * 0.5
+    mid_z = (vertices[:, 2].max() + vertices[:, 2].min()) * 0.5
+    
+    ax.set_xlim(mid_x - max_range, mid_x + max_range)
+    ax.set_ylim(mid_y - max_range, mid_y + max_range)
+    ax.set_zlim(mid_z - max_range, mid_z + max_range)
+    
+    # Save to file
+    Path(outpath).parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(outpath, dpi=150, bbox_inches='tight')
+    print(f"  ✓ Saved render: {outpath}")
+    plt.close(fig)

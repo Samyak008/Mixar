@@ -13,6 +13,7 @@ dependencies = [
   "trimesh>=3.18",
   "matplotlib>=3.6",
   "pytest>=7.0",
+  "pyglet<2",
 ]
 
 [project.urls]
