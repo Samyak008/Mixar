@@ -1,0 +1,34 @@
+{
+  "uniform": {
+    "mse_per_axis": [
+      8.983184729166263e-07,
+      1.173721059976608e-06,
+      2.725392345895e-07
+    ],
+    "mse_total": 7.815262558275772e-07,
+    "mae_total": 0.0007340000765433482,
+    "bins": 1024,
+    "total_bits": 83010
+  },
+  "adaptive": {
+    "mse_per_axis": [
+      8.257171385603092e-07,
+      1.0422963566829934e-06,
+      2.4522146570980365e-07
+    ],
+    "mse_total": 7.044116536510357e-07,
+    "mae_total": 0.0006606006845573271,
+    "bins_stats": {
+      "min": 543,
+      "max": 2048,
+      "mean": 1266.8232743043006,
+      "median": 1247.0
+    },
+    "avg_bits_per_coord": 10.230762635854745
+  },
+  "improvement": {
+    "mse_reduction_percent": 9.867179970157629,
+    "mae_reduction_percent": 9.999916121491898,
+    "better_method": "Adaptive"
+  }
+}
